@@ -1,288 +1,276 @@
+\<!DOCTYPE html>
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#effaf6">
-  <meta name="description" content="صدى - مكتبة المؤثرات الصوتية لصناع المحتوى">
-  <title>صدى | Sada</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+\<html lang="ar" dir="rtl"> \<head>   \<meta charset="UTF-8">   \<meta name="viewport" content="width=device-width, initial-scale=1.0">   \<meta name="theme-color" content="#effaf6">   \<meta name="description" content="صدى - مكتبة المؤثرات الصوتية لصناع المحتوى">   \<title>صدى | Sada\</title>   \<link rel="stylesheet" href="style.css"> \</head> \<body>
 
-  <header class="header">
-    <div class="container nav">
-      <a href="#home" class="logo">
-        <span class="logo-icon">♫</span>
-        <span data-ar="صدى" data-en="Sada">صدى</span>
-      </a>
+&#x20; \<header class="header">     \<div class="container nav">       \<a href="#home" class="logo">         \<span class="logo-icon">♫\</span>         \<span data-ar="صدى" data-en="Sada">صدى\</span>       \</a>
+
+```
+  <button
+    class="menu-toggle"
+    id="menuToggle"
+    type="button"
+    aria-label="فتح قائمة التصنيفات"
+    aria-expanded="false"
+    aria-controls="categorySidebar"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#library" data-ar="المكتبة" data-en="Library">المكتبة</a>
+    <a href="#about" data-ar="عن الموقع" data-en="About">عن الموقع</a>
+  </nav>
+
+  <button class="language" id="languageBtn" type="button">EN</button>
+</div>
+```
+
+&#x20; \</header>
+
+&#x20; \<div class="sidebar-backdrop" id="sidebarBackdrop">\</div>
+
+&#x20; \<main>     \<section class="hero container" id="home">       \<div class="hero-content">         \<span class="hero-badge">           \<span class="badge-dot">\</span>           \<span data-ar="مكتبتك الصوتية الإبداعية" data-en="Your creative sound library">             مكتبتك الصوتية الإبداعية           \</span>         \</span>
+
+```
+    <h1>
+      <span data-ar="كل صوت له" data-en="Every sound has">كل صوت له</span>
+      <span class="gradient-text" data-ar="تأثير." data-en="an impact.">تأثير.</span>
+    </h1>
+
+    <p
+      data-ar="اكتشف عالمًا من المؤثرات الصوتية التي تضيف الحياة والإحساس إلى فيديوهاتك ومشاريعك الإبداعية."
+      data-en="Explore a world of sound effects that bring life and emotion to your videos and creative projects.">
+      اكتشف عالمًا من المؤثرات الصوتية التي تضيف الحياة والإحساس إلى فيديوهاتك ومشاريعك الإبداعية.
+    </p>
+
+    <a href="#library" class="hero-button">
+      <span data-ar="استكشف المكتبة" data-en="Explore library">استكشف المكتبة</span>
+      <span class="button-arrow">←</span>
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-glow"></div>
+
+    <div class="sound-card">
+      <div class="sound-card-top">
+        <span class="sound-label" data-ar="عالم من الأصوات" data-en="A world of sounds">
+          عالم من الأصوات
+        </span>
+        <span class="sound-symbol">♫</span>
+      </div>
+
+      <div class="waveform" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span>
+      </div>
+
+      <div class="sound-card-bottom">
+        <span data-ar="الصوت يصنع الفرق" data-en="Sound makes the difference">
+          الصوت يصنع الفرق
+        </span>
+        <span class="equalizer">▮ ▮ ▮</span>
+      </div>
+    </div>
+
+    <div class="floating-note note-one">♫</div>
+    <div class="floating-note note-two">♪</div>
+    <div class="floating-circle"></div>
+  </div>
+</section>
+
+<div class="library-layout container" id="library">
+
+  <aside class="sidebar" id="categorySidebar" aria-label="Sound categories">
+    <div class="sidebar-heading">
+      <div>
+        <span class="eyebrow" data-ar="تصفح المكتبة" data-en="BROWSE LIBRARY">
+          تصفح المكتبة
+        </span>
+        <h2 data-ar="التصنيفات" data-en="Categories">التصنيفات</h2>
+      </div>
 
       <button
-        class="menu-toggle"
-        id="menuToggle"
+        class="sidebar-close"
+        id="sidebarClose"
         type="button"
-        aria-label="فتح قائمة التصنيفات"
-        aria-expanded="false"
-        aria-controls="categorySidebar"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
+        aria-label="إغلاق القائمة"
+      >×</button>
+    </div>
+
+    <div class="categories-list" id="categoryGrid">
+
+      <button class="category-card active" type="button" data-category="all">
+        <span class="category-icon">✦</span>
+        <span data-ar="الكل" data-en="All">الكل</span>
       </button>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-        <a href="#library" data-ar="المكتبة" data-en="Library">المكتبة</a>
-        <a href="#about" data-ar="عن الموقع" data-en="About">عن الموقع</a>
-      </nav>
+      <button class="category-card" type="button" data-category="cinematic">
+        <span class="category-icon">🎬</span>
+        <span data-ar="سينمائية" data-en="Cinematic">سينمائية</span>
+      </button>
 
-      <button class="language" id="languageBtn" type="button">EN</button>
-    </div>
-  </header>
+      <button class="category-card" type="button" data-category="horror">
+        <span class="category-icon">🌙</span>
+        <span data-ar="رعب وغموض" data-en="Horror & Mystery">رعب وغموض</span>
+      </button>
 
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <button class="category-card" type="button" data-category="nature">
+        <span class="category-icon">🌿</span>
+        <span data-ar="الطبيعة" data-en="Nature">الطبيعة</span>
+      </button>
 
-  <main>
-    <section class="hero container" id="home">
-      <div class="hero-content">
-        <span class="hero-badge">
-          <span class="badge-dot"></span>
-          <span data-ar="مكتبتك الصوتية الإبداعية" data-en="Your creative sound library">
-            مكتبتك الصوتية الإبداعية
-          </span>
-        </span>
+      <button class="category-card" type="button" data-category="transitions">
+        <span class="category-icon">⚡</span>
+        <span data-ar="انتقالات" data-en="Transitions">انتقالات</span>
+      </button>
 
-        <h1>
-          <span data-ar="كل صوت له" data-en="Every sound has">كل صوت له</span>
-          <span class="gradient-text" data-ar="تأثير." data-en="an impact.">تأثير.</span>
-        </h1>
+      <button class="category-card" type="button" data-category="gaming">
+        <span class="category-icon">🎮</span>
+        <span data-ar="ألعاب" data-en="Gaming">ألعاب</span>
+      </button>
 
-        <p
-          data-ar="اكتشف عالمًا من المؤثرات الصوتية التي تضيف الحياة والإحساس إلى فيديوهاتك ومشاريعك الإبداعية."
-          data-en="Explore a world of sound effects that bring life and emotion to your videos and creative projects.">
-          اكتشف عالمًا من المؤثرات الصوتية التي تضيف الحياة والإحساس إلى فيديوهاتك ومشاريعك الإبداعية.
-        </p>
+      <button class="category-card" type="button" data-category="ambient">
+        <span class="category-icon">☁</span>
+        <span data-ar="أجواء وخلفيات" data-en="Ambient">أجواء وخلفيات</span>
+      </button>
 
-        <a href="#library" class="hero-button">
-          <span data-ar="استكشف المكتبة" data-en="Explore library">استكشف المكتبة</span>
-          <span class="button-arrow">←</span>
-        </a>
-      </div>
+      <button class="category-card" type="button" data-category="everyday">
+        <span class="category-icon">🔔</span>
+        <span data-ar="أصوات يومية" data-en="Everyday sounds">أصوات يومية</span>
+      </button>
 
-      <div class="hero-visual">
-        <div class="visual-glow"></div>
-
-        <div class="sound-card">
-          <div class="sound-card-top">
-            <span class="sound-label" data-ar="عالم من الأصوات" data-en="A world of sounds">
-              عالم من الأصوات
-            </span>
-            <span class="sound-symbol">♫</span>
-          </div>
-
-          <div class="waveform" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span>
-          </div>
-
-          <div class="sound-card-bottom">
-            <span data-ar="الصوت يصنع الفرق" data-en="Sound makes the difference">
-              الصوت يصنع الفرق
-            </span>
-            <span class="equalizer">▮ ▮ ▮</span>
-          </div>
-        </div>
-
-        <div class="floating-note note-one">♫</div>
-        <div class="floating-note note-two">♪</div>
-        <div class="floating-circle"></div>
-      </div>
-    </section>
-
-    <div class="library-layout container" id="library">
-
-      <aside class="sidebar" id="categorySidebar" aria-label="Sound categories">
-        <div class="sidebar-heading">
-          <div>
-            <span class="eyebrow" data-ar="تصفح المكتبة" data-en="BROWSE LIBRARY">
-              تصفح المكتبة
-            </span>
-            <h2 data-ar="التصنيفات" data-en="Categories">التصنيفات</h2>
-          </div>
-
-          <button
-            class="sidebar-close"
-            id="sidebarClose"
-            type="button"
-            aria-label="إغلاق القائمة"
-          >×</button>
-        </div>
-
-        <div class="categories-list" id="categoryGrid">
-
-          <button class="category-card active" type="button" data-category="all">
-            <span class="category-icon">✦</span>
-            <span data-ar="الكل" data-en="All">الكل</span>
-          </button>
-
-          <button class="category-card" type="button" data-category="cinematic">
-            <span class="category-icon">🎬</span>
-            <span data-ar="سينمائية" data-en="Cinematic">سينمائية</span>
-          </button>
-
-          <button class="category-card" type="button" data-category="horror">
-            <span class="category-icon">🌙</span>
-            <span data-ar="رعب وغموض" data-en="Horror & Mystery">رعب وغموض</span>
-          </button>
-
-          <button class="category-card" type="button" data-category="nature">
-            <span class="category-icon">🌿</span>
-            <span data-ar="الطبيعة" data-en="Nature">الطبيعة</span>
-          </button>
-
-          <button class="category-card" type="button" data-category="transitions">
-            <span class="category-icon">⚡</span>
-            <span data-ar="انتقالات" data-en="Transitions">انتقالات</span>
-          </button>
-
-          <button class="category-card" type="button" data-category="gaming">
-            <span class="category-icon">🎮</span>
-            <span data-ar="ألعاب" data-en="Gaming">ألعاب</span>
-          </button>
-
-          <button class="category-card" type="button" data-category="ambient">
-            <span class="category-icon">☁</span>
-            <span data-ar="أجواء وخلفيات" data-en="Ambient">أجواء وخلفيات</span>
-          </button>
-
-          <button class="category-card" type="button" data-category="everyday">
-            <span class="category-icon">🔔</span>
-            <span data-ar="أصوات يومية" data-en="Everyday sounds">أصوات يومية</span>
-          </button>
-
-        </div>
-
-        <div class="sidebar-note">
-          <span>♫</span>
-          <p
-            data-ar="كل ما تحتاجه من أصوات، في مكان واحد."
-            data-en="Every sound you need, all in one place.">
-            كل ما تحتاجه من أصوات، في مكان واحد.
-          </p>
-        </div>
-      </aside>
-
-      <section class="library-section">
-        <div class="library-top">
-          <div class="section-heading library-heading">
-            <div>
-              <span class="eyebrow" data-ar="مكتبة صدى" data-en="SADA LIBRARY">
-                مكتبة صدى
-              </span>
-              <h2 data-ar="اكتشف المؤثرات الصوتية" data-en="Explore sound effects">
-                اكتشف المؤثرات الصوتية
-              </h2>
-            </div>
-
-            <span class="effects-count" id="effectsCount">0</span>
-          </div>
-
-          <div class="search-sticky-wrap">
-            <div class="search-box">
-              <span class="search-icon">⌕</span>
-              <input
-                type="search"
-                id="searchInput"
-                data-ar-placeholder="ابحث عن مؤثر صوتي..."
-                data-en-placeholder="Search for a sound effect..."
-                placeholder="ابحث عن مؤثر صوتي..."
-                autocomplete="off"
-              >
-              <span class="search-shortcut">⌕</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="filter-row">
-          <span data-ar="التصنيف المختار:" data-en="Selected category:">
-            التصنيف المختار:
-          </span>
-          <strong id="selectedCategory" data-ar="الكل" data-en="All">الكل</strong>
-        </div>
-
-        <div class="empty-state" id="emptyState">
-          <div class="empty-illustration">
-            <div class="empty-circle circle-one"></div>
-            <div class="empty-circle circle-two"></div>
-            <div class="empty-icon">♫</div>
-            <span class="empty-note note-a">♪</span>
-            <span class="empty-note note-b">♫</span>
-          </div>
-
-          <span class="empty-badge">
-            <span class="badge-dot"></span>
-            <span data-ar="نعمل على تجهيز المكتبة" data-en="Library in progress">
-              نعمل على تجهيز المكتبة
-            </span>
-          </span>
-
-          <h3
-            data-ar="الصوت القادم سيكون مميزًا!"
-            data-en="Something special is coming!">
-            الصوت القادم سيكون مميزًا!
-          </h3>
-
-          <p
-            data-ar="لا توجد مؤثرات صوتية حاليًا. نعمل على إضافة مجموعة مميزة من الأصوات لتكون مكتبتك المفضلة. ترقب التحديث القادم!"
-            data-en="There are no sound effects yet. We're working on adding a special collection of sounds to make this your favorite library. Stay tuned for the next update!">
-            لا توجد مؤثرات صوتية حاليًا. نعمل على إضافة مجموعة مميزة من الأصوات لتكون مكتبتك المفضلة. ترقب التحديث القادم!
-          </p>
-
-          <div class="coming-soon">
-            <span>✦</span>
-            <span data-ar="قريبًا في صدى" data-en="Coming soon to Sada">
-              قريبًا في صدى
-            </span>
-            <span>✦</span>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <section class="about-section container" id="about">
-      <div class="about-icon">♫</div>
-      <div>
-        <span class="eyebrow" data-ar="عن صدى" data-en="ABOUT SADA">عن صدى</span>
-        <h2 data-ar="الصوت جزء من الإبداع." data-en="Sound is part of creativity.">
-          الصوت جزء من الإبداع.
-        </h2>
-        <p
-          data-ar="هدف صدى هو جمع المؤثرات الصوتية في مكان واحد، لتسهيل وصول صناع المحتوى إلى الصوت المناسب لكل فكرة."
-          data-en="Sada brings sound effects together in one place, helping creators find the right sound for every idea.">
-          هدف صدى هو جمع المؤثرات الصوتية في مكان واحد، لتسهيل وصول صناع المحتوى إلى الصوت المناسب لكل فكرة.
-        </p>
-      </div>
-    </section>
-  </main>
+    <div class="sidebar-note">
+      <span>♫</span>
+      <p
+        data-ar="كل ما تحتاجه من أصوات، في مكان واحد."
+        data-en="Every sound you need, all in one place.">
+        كل ما تحتاجه من أصوات، في مكان واحد.
+      </p>
+    </div>
+  </aside>
 
-  <footer class="footer">
-    <div class="container footer-content">
-      <a href="#home" class="footer-brand" data-ar="صدى" data-en="Sada">صدى</a>
-      <span data-ar="صُنع للإبداع." data-en="Made for creativity.">
-        صُنع للإبداع.
+  <section class="library-section">
+
+    <div class="library-top">
+      <div class="section-heading library-heading">
+        <div>
+          <span class="eyebrow" data-ar="مكتبة صدى" data-en="SADA LIBRARY">
+            مكتبة صدى
+          </span>
+          <h2 data-ar="اكتشف المؤثرات الصوتية" data-en="Explore sound effects">
+            اكتشف المؤثرات الصوتية
+          </h2>
+        </div>
+
+        <span class="effects-count" id="effectsCount">0</span>
+      </div>
+    </div>
+
+    <!-- شريط البحث الثابت -->
+    <div class="search-sticky-wrap">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          data-ar-placeholder="ابحث عن مؤثر صوتي..."
+          data-en-placeholder="Search for a sound effect..."
+          placeholder="ابحث عن مؤثر صوتي..."
+          autocomplete="off"
+        >
+        <span class="search-shortcut">⌕</span>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <span data-ar="التصنيف المختار:" data-en="Selected category:">
+        التصنيف المختار:
       </span>
-      <span data-ar="© 2026 صدى" data-en="© 2026 Sada">© 2026 صدى</span>
+      <strong id="selectedCategory" data-ar="الكل" data-en="All">الكل</strong>
     </div>
-  </footer>
 
-  <script src="script.js"></script>
-</body>
-</html>
+    <div class="empty-state" id="emptyState">
+      <div class="empty-illustration">
+        <div class="empty-circle circle-one"></div>
+        <div class="empty-circle circle-two"></div>
+        <div class="empty-icon">♫</div>
+        <span class="empty-note note-a">♪</span>
+        <span class="empty-note note-b">♫</span>
+      </div>
+
+      <span class="empty-badge">
+        <span class="badge-dot"></span>
+        <span data-ar="نعمل على تجهيز المكتبة" data-en="Library in progress">
+          نعمل على تجهيز المكتبة
+        </span>
+      </span>
+
+      <h3
+        data-ar="الصوت القادم سيكون مميزًا!"
+        data-en="Something special is coming!">
+        الصوت القادم سيكون مميزًا!
+      </h3>
+
+      <p
+        data-ar="لا توجد مؤثرات صوتية حاليًا. نعمل على إضافة مجموعة مميزة من الأصوات لتكون مكتبتك المفضلة. ترقب التحديث القادم!"
+        data-en="There are no sound effects yet. We're working on adding a special collection of sounds to make this your favorite library. Stay tuned for the next update!">
+        لا توجد مؤثرات صوتية حاليًا. نعمل على إضافة مجموعة مميزة من الأصوات لتكون مكتبتك المفضلة. ترقب التحديث القادم!
+      </p>
+
+      <div class="coming-soon">
+        <span>✦</span>
+        <span data-ar="قريبًا في صدى" data-en="Coming soon to Sada">
+          قريبًا في صدى
+        </span>
+        <span>✦</span>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<section class="about-section container" id="about">
+  <div class="about-icon">♫</div>
+  <div>
+    <span class="eyebrow" data-ar="عن صدى" data-en="ABOUT SADA">عن صدى</span>
+    <h2 data-ar="الصوت جزء من الإبداع." data-en="Sound is part of creativity.">
+      الصوت جزء من الإبداع.
+    </h2>
+    <p
+      data-ar="هدف صدى هو جمع المؤثرات الصوتية في مكان واحد، لتسهيل وصول صناع المحتوى إلى الصوت المناسب لكل فكرة."
+      data-en="Sada brings sound effects together in one place, helping creators find the right sound for every idea.">
+      هدف صدى هو جمع المؤثرات الصوتية في مكان واحد، لتسهيل وصول صناع المحتوى إلى الصوت المناسب لكل فكرة.
+    </p>
+  </div>
+</section>
+```
+
+&#x20; \</main>
+
+&#x20; \<footer class="footer">
+&#x20;   \<div class="container footer-content">
+&#x20;     \<a href="#home" class="footer-brand" data-ar="صدى" data-en="Sada">صدى\</a>
+&#x20;     \<span data-ar="صُنع للإبداع." data-en="Made for creativity.">
+&#x20;       صُنع للإبداع.
+&#x20;     \</span>
+&#x20;     \<span data-ar="© 2026 صدى" data-en="© 2026 Sada">© 2026 صدى\</span>
+&#x20;   \</div>
+&#x20; \</footer>
+
+&#x20; \<script src="script.js">\</script>
+
+\</body>
+\</html>

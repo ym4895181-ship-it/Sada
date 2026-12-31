@@ -1,3 +1,4 @@
+
 let currentLanguage = localStorage.getItem("sada_language") || "ar";
 let currentCategory = "all";
 
@@ -90,7 +91,7 @@ const sounds = [
   },
   {
     id: 4,
-    file: "mixkit-cinematic-whoosh-deep-impact-1143.wav",
+    file: "mixkit-cinematic-whoosh-deep-impact-1143.mp3",
     category: "cinematic",
     title: {
       ar: "اندفاع سينمائي عميق",
@@ -152,7 +153,6 @@ function normalizeText(value) {
     .trim();
 }
 
-// تغيير اللغة
 function applyLanguage() {
   document.documentElement.lang = currentLanguage;
   document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
@@ -190,13 +190,11 @@ function applyLanguage() {
   renderEffects();
 }
 
-// زر تغيير اللغة
 languageBtn.addEventListener("click", () => {
   currentLanguage = currentLanguage === "ar" ? "en" : "ar";
   applyLanguage();
 });
 
-// فتح القائمة الجانبية
 function openSidebar() {
   sidebar.classList.add("open");
   sidebarBackdrop.classList.add("show");
@@ -206,7 +204,6 @@ function openSidebar() {
   document.body.style.overflow = "hidden";
 }
 
-// إغلاق القائمة الجانبية
 function closeSidebar() {
   sidebar.classList.remove("open");
   sidebarBackdrop.classList.remove("show");
@@ -216,7 +213,6 @@ function closeSidebar() {
   document.body.style.overflow = "";
 }
 
-// زر القائمة
 menuToggle.addEventListener("click", () => {
   if (sidebar.classList.contains("open")) {
     closeSidebar();
@@ -232,7 +228,6 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeSidebar();
 });
 
-// اختيار التصنيف
 categoryCards.forEach(card => {
   card.addEventListener("click", () => {
     currentCategory = card.dataset.category;
@@ -253,16 +248,13 @@ categoryCards.forEach(card => {
   });
 });
 
-// إغلاق القائمة عند الضغط على روابط التنقل
 document.querySelectorAll(".nav-links a, .logo, .hero-button, .footer-brand")
   .forEach(link => {
     link.addEventListener("click", closeSidebar);
   });
 
-// البحث
 searchInput.addEventListener("input", renderEffects);
 
-// عرض حالة عدم وجود نتائج
 function showEmptyState() {
   emptyState.hidden = false;
 
@@ -289,19 +281,22 @@ function showEmptyState() {
       : "Explore the Sada library";
 }
 
-// إنشاء بطاقة صوت
 function createSoundCard(sound) {
   const title = escapeHTML(sound.title[currentLanguage]);
   const description = escapeHTML(sound.description[currentLanguage]);
   const category = escapeHTML(categoryNames[sound.category][currentLanguage]);
   const icon = categoryIcons[sound.category] || "♫";
+
   const tags = sound.tags[currentLanguage]
     .map(tag => `<span class="effect-tag">${escapeHTML(tag)}</span>`)
     .join("");
 
   const playLabel = currentLanguage === "ar" ? "تشغيل الصوت" : "Play sound";
-  const pauseLabel = currentLanguage === "ar" ? "إيقاف الصوت" : "Pause sound";
   const durationLabel = currentLanguage === "ar" ? "المدة" : "Duration";
+
+  const audioType = sound.file.toLowerCase().endsWith(".mp3")
+    ? "audio/mpeg"
+    : "audio/wav";
 
   return `
     <article class="effect-card" data-effect-id="${sound.id}">
@@ -316,7 +311,7 @@ function createSoundCard(sound) {
       <div class="effect-tags">${tags}</div>
 
       <audio class="effect-audio" preload="metadata">
-        <source src="assets/audio/${encodeURIComponent(sound.file)}" type="audio/wav">
+        <source src="${encodeURIComponent(sound.file)}" type="${audioType}">
       </audio>
 
       <div class="audio-player">
@@ -355,7 +350,6 @@ function createSoundCard(sound) {
   `;
 }
 
-// ربط أدوات تشغيل الصوت
 function setupAudioPlayers() {
   const cards = effectsGrid.querySelectorAll(".effect-card");
 
@@ -393,14 +387,13 @@ function setupAudioPlayers() {
 
     audio.addEventListener("play", () => {
       document.querySelectorAll(".effect-audio").forEach(otherAudio => {
-        if (otherAudio !== audio) {
-          otherAudio.pause();
-        }
+        if (otherAudio !== audio) otherAudio.pause();
       });
 
       document.querySelectorAll(".effect-card").forEach(otherCard => {
         if (otherCard !== card) {
           otherCard.classList.remove("is-playing");
+
           const otherButton = otherCard.querySelector(".audio-play");
           const otherSymbol = otherCard.querySelector(".play-symbol");
 
@@ -428,6 +421,7 @@ function setupAudioPlayers() {
     });
 
     audio.addEventListener("error", () => {
+      console.error("Audio loading error:", audio.currentSrc);
       playButton.disabled = true;
       playButton.title =
         currentLanguage === "ar" ? "تعذر تحميل الصوت" : "Unable to load audio";
@@ -454,7 +448,6 @@ function setupAudioPlayers() {
   });
 }
 
-// عرض الأصوات بعد البحث والتصفية
 function renderEffects() {
   const query = normalizeText(searchInput.value);
 
@@ -497,5 +490,4 @@ function renderEffects() {
   setupAudioPlayers();
 }
 
-// تطبيق اللغة وعرض المكتبة عند بداية التشغيل
 applyLanguage();

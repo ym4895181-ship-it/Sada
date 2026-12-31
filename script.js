@@ -1,9 +1,11 @@
 
 let currentLanguage = localStorage.getItem("sada_language") || "ar";
+let currentCategory = "all";
 
 const languageBtn = document.getElementById("languageBtn");
 const searchInput = document.getElementById("searchInput");
 const selectedCategory = document.getElementById("selectedCategory");
+
 const categoryCards = document.querySelectorAll(".category-card");
 
 const menuToggle = document.getElementById("menuToggle");
@@ -11,52 +13,23 @@ const sidebar = document.getElementById("categorySidebar");
 const sidebarClose = document.getElementById("sidebarClose");
 const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 
-let currentCategory = "all";
-
 const categoryNames = {
-  all: {
-    ar: "الكل",
-    en: "All"
-  },
-  cinematic: {
-    ar: "سينمائية",
-    en: "Cinematic"
-  },
-  horror: {
-    ar: "رعب وغموض",
-    en: "Horror & Mystery"
-  },
-  nature: {
-    ar: "الطبيعة",
-    en: "Nature"
-  },
-  transitions: {
-    ar: "انتقالات",
-    en: "Transitions"
-  },
-  gaming: {
-    ar: "ألعاب",
-    en: "Gaming"
-  },
-  ambient: {
-    ar: "أجواء وخلفيات",
-    en: "Ambient"
-  },
-  everyday: {
-    ar: "أصوات يومية",
-    en: "Everyday sounds"
-  }
+  all: { ar: "الكل", en: "All" },
+  cinematic: { ar: "سينمائية", en: "Cinematic" },
+  horror: { ar: "رعب وغموض", en: "Horror & Mystery" },
+  nature: { ar: "الطبيعة", en: "Nature" },
+  transitions: { ar: "انتقالات", en: "Transitions" },
+  gaming: { ar: "ألعاب", en: "Gaming" },
+  ambient: { ar: "أجواء وخلفيات", en: "Ambient" },
+  everyday: { ar: "أصوات يومية", en: "Everyday sounds" }
 };
 
 // تغيير اللغة
 function applyLanguage() {
   document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
 
-  document.documentElement.dir =
-    currentLanguage === "ar" ? "rtl" : "ltr";
-
-  languageBtn.textContent =
-    currentLanguage === "ar" ? "EN" : "العربية";
+  languageBtn.textContent = currentLanguage === "ar" ? "EN" : "العربية";
 
   document.querySelectorAll("[data-ar]").forEach(element => {
     element.textContent = element.dataset[currentLanguage];
@@ -68,8 +41,7 @@ function applyLanguage() {
   selectedCategory.textContent =
     categoryNames[currentCategory][currentLanguage];
 
-  document.title =
-    currentLanguage === "ar" ? "صدى | Sada" : "Sada";
+  document.title = currentLanguage === "ar" ? "صدى" : "Sada";
 
   menuToggle.setAttribute(
     "aria-label",
@@ -88,10 +60,9 @@ function applyLanguage() {
   localStorage.setItem("sada_language", currentLanguage);
 }
 
+// زر تغيير اللغة
 languageBtn.addEventListener("click", () => {
-  currentLanguage =
-    currentLanguage === "ar" ? "en" : "ar";
-
+  currentLanguage = currentLanguage === "ar" ? "en" : "ar";
   applyLanguage();
 });
 
@@ -102,8 +73,7 @@ function openSidebar() {
   menuToggle.classList.add("active");
 
   menuToggle.setAttribute("aria-expanded", "true");
-
-  document.body.classList.add("menu-open");
+  document.body.style.overflow = "hidden";
 }
 
 // إغلاق القائمة الجانبية
@@ -113,10 +83,10 @@ function closeSidebar() {
   menuToggle.classList.remove("active");
 
   menuToggle.setAttribute("aria-expanded", "false");
-
-  document.body.classList.remove("menu-open");
+  document.body.style.overflow = "";
 }
 
+// زر القائمة
 menuToggle.addEventListener("click", () => {
   if (sidebar.classList.contains("open")) {
     closeSidebar();
@@ -125,8 +95,10 @@ menuToggle.addEventListener("click", () => {
   }
 });
 
+// زر الإغلاق
 sidebarClose.addEventListener("click", closeSidebar);
 
+// الضغط خارج القائمة
 sidebarBackdrop.addEventListener("click", closeSidebar);
 
 // إغلاق القائمة بزر Escape
@@ -156,23 +128,16 @@ categoryCards.forEach(card => {
   });
 });
 
-// إغلاق القائمة عند الضغط على رابط تنقل
-document.querySelectorAll(".nav-links a, .hero-button").forEach(link => {
-  link.addEventListener("click", closeSidebar);
-});
+// إغلاق القائمة عند الضغط على روابط التنقل
+document.querySelectorAll(".nav-links a, .logo, .hero-button, .footer-brand")
+  .forEach(link => {
+    link.addEventListener("click", closeSidebar);
+  });
 
-// البحث جاهز لربطه بالمؤثرات عند إضافتها
+// البحث جاهز لإضافة المؤثرات الصوتية لاحقًا
 searchInput.addEventListener("input", () => {
-  // سيتم ربط البحث بالمؤثرات الصوتية عند إضافتها إلى المكتبة.
+  // سيتم ربط البحث بالمؤثرات عند إضافتها للمكتبة.
 });
 
-// تفعيل حالة التصنيف المختار
-categoryCards.forEach(card => {
-  card.setAttribute(
-    "aria-pressed",
-    card.dataset.category === currentCategory ? "true" : "false"
-  );
-});
-
-// تشغيل الموقع باللغة المحفوظة
+// تطبيق اللغة عند بداية التشغيل
 applyLanguage();

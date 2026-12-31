@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#effaf6">
   <meta name="description" content="صدى - مكتبة المؤثرات الصوتية لصناع المحتوى">
-<title>صدى</title>
-<link rel="icon" type="image/png" href="sada-favicon.png">
-<link rel="apple-touch-icon" href="sada-favicon.png">
+  <title>صدى</title>
+  <link rel="icon" type="image/png" href="sada-favicon.png">
+  <link rel="apple-touch-icon" href="sada-favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,17 +19,10 @@
         <span data-ar="صدى" data-en="Sada">صدى</span>
       </a>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="فتح قائمة التصنيفات"
-        aria-expanded="false"
-        aria-controls="categorySidebar"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="menu-toggle" id="menuToggle" type="button"
+        aria-label="فتح قائمة التصنيفات" aria-expanded="false"
+        aria-controls="categorySidebar">
+        <span></span><span></span><span></span>
       </button>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -61,8 +54,7 @@
 
         <p
           data-ar="اكتشف عالمًا من المؤثرات الصوتية التي تضيف الحياة والإحساس إلى فيديوهاتك ومشاريعك الإبداعية."
-          data-en="Explore a world of sound effects that bring life and emotion to your videos and creative projects."
-        >
+          data-en="Explore a world of sound effects that bring life and emotion to your videos and creative projects.">
           اكتشف عالمًا من المؤثرات الصوتية التي تضيف الحياة والإحساس إلى فيديوهاتك ومشاريعك الإبداعية.
         </p>
 
@@ -120,12 +112,8 @@
             <h2 data-ar="التصنيفات" data-en="Categories">التصنيفات</h2>
           </div>
 
-          <button
-            class="sidebar-close"
-            id="sidebarClose"
-            type="button"
-            aria-label="إغلاق القائمة"
-          >×</button>
+          <button class="sidebar-close" id="sidebarClose" type="button"
+            aria-label="إغلاق القائمة">×</button>
         </div>
 
         <div class="categories-list" id="categoryGrid">
@@ -169,22 +157,19 @@
             <span class="category-icon">🔔</span>
             <span data-ar="أصوات يومية" data-en="Everyday sounds">أصوات يومية</span>
           </button>
-
         </div>
 
         <div class="sidebar-note">
           <span>♫</span>
           <p
             data-ar="كل ما تحتاجه من أصوات، في مكان واحد."
-            data-en="Every sound you need, all in one place."
-          >
+            data-en="Every sound you need, all in one place.">
             كل ما تحتاجه من أصوات، في مكان واحد.
           </p>
         </div>
       </aside>
 
       <section class="library-section">
-
         <div class="library-top">
           <div class="section-heading library-heading">
             <div>
@@ -209,8 +194,7 @@
               data-ar-placeholder="ابحث عن مؤثر صوتي..."
               data-en-placeholder="Search for a sound effect..."
               placeholder="ابحث عن مؤثر صوتي..."
-              autocomplete="off"
-            >
+              autocomplete="off">
             <span class="search-shortcut">⌕</span>
           </div>
         </div>
@@ -222,7 +206,9 @@
           <strong id="selectedCategory">الكل</strong>
         </div>
 
-        <div class="empty-state" id="emptyState">
+        <div class="effects-grid" id="effectsGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
           <div class="empty-illustration">
             <div class="empty-circle circle-one"></div>
             <div class="empty-circle circle-two"></div>
@@ -233,34 +219,18 @@
 
           <span class="empty-badge">
             <span class="badge-dot"></span>
-            <span data-ar="نعمل على تجهيز المكتبة" data-en="Library in progress">
-              نعمل على تجهيز المكتبة
-            </span>
+            <span id="emptyBadge">لا توجد نتائج</span>
           </span>
 
-          <h3
-            data-ar="الصوت القادم سيكون مميزًا!"
-            data-en="Something special is coming!"
-          >
-            الصوت القادم سيكون مميزًا!
-          </h3>
-
-          <p
-            data-ar="لا توجد مؤثرات صوتية حاليًا. نعمل على إضافة مجموعة مميزة من الأصوات لتكون مكتبتك المفضلة. ترقب التحديث القادم!"
-            data-en="There are no sound effects yet. We're working on adding a special collection of sounds to make this your favorite library. Stay tuned for the next update!"
-          >
-            لا توجد مؤثرات صوتية حاليًا. نعمل على إضافة مجموعة مميزة من الأصوات لتكون مكتبتك المفضلة. ترقب التحديث القادم!
-          </p>
+          <h3 id="emptyTitle">لم نعثر على أصوات مطابقة</h3>
+          <p id="emptyDescription">جرّب تغيير كلمات البحث أو اختيار تصنيف آخر.</p>
 
           <div class="coming-soon">
             <span>✦</span>
-            <span data-ar="قريبًا في صدى" data-en="Coming soon to Sada">
-              قريبًا في صدى
-            </span>
+            <span id="emptyFooter">استكشف مكتبة صدى</span>
             <span>✦</span>
           </div>
         </div>
-
       </section>
     </div>
 
@@ -273,8 +243,7 @@
         </h2>
         <p
           data-ar="هدف صدى هو جمع المؤثرات الصوتية في مكان واحد، لتسهيل وصول صناع المحتوى إلى الصوت المناسب لكل فكرة."
-          data-en="Sada brings sound effects together in one place, helping creators find the right sound for every idea."
-        >
+          data-en="Sada brings sound effects together in one place, helping creators find the right sound for every idea.">
           هدف صدى هو جمع المؤثرات الصوتية في مكان واحد، لتسهيل وصول صناع المحتوى إلى الصوت المناسب لكل فكرة.
         </p>
       </div>
@@ -284,9 +253,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <a href="#home" class="footer-brand" data-ar="صدى" data-en="Sada">صدى</a>
-      <span data-ar="صُنع للإبداع." data-en="Made for creativity.">
-        صُنع للإبداع.
-      </span>
+      <span data-ar="صُنع للإبداع." data-en="Made for creativity.">صُنع للإبداع.</span>
       <span data-ar="© 2026 صدى" data-en="© 2026 Sada">© 2026 صدى</span>
     </div>
   </footer>

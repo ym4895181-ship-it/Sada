@@ -292,11 +292,14 @@ function createSoundCard(sound) {
     .join("");
 
   const playLabel = currentLanguage === "ar" ? "تشغيل الصوت" : "Play sound";
+  const downloadLabel = currentLanguage === "ar" ? "تحميل الصوت" : "Download audio";
   const durationLabel = currentLanguage === "ar" ? "المدة" : "Duration";
 
   const audioType = sound.file.toLowerCase().endsWith(".mp3")
     ? "audio/mpeg"
     : "audio/wav";
+
+  const filePath = encodeURIComponent(sound.file);
 
   return `
     <article class="effect-card" data-effect-id="${sound.id}">
@@ -311,7 +314,7 @@ function createSoundCard(sound) {
       <div class="effect-tags">${tags}</div>
 
       <audio class="effect-audio" preload="metadata">
-        <source src="${encodeURIComponent(sound.file)}" type="${audioType}">
+        <source src="${filePath}" type="${audioType}">
       </audio>
 
       <div class="audio-player">
@@ -340,6 +343,15 @@ function createSoundCard(sound) {
             <span class="duration">${durationLabel}: --:--</span>
           </div>
         </div>
+
+        <a
+          class="audio-play download-button"
+          href="${filePath}"
+          download="${escapeHTML(sound.file)}"
+          aria-label="${downloadLabel}"
+          title="${downloadLabel}">
+          <span class="download-symbol">⬇</span>
+        </a>
       </div>
 
       <div class="audio-status">
@@ -355,7 +367,7 @@ function setupAudioPlayers() {
 
   cards.forEach(card => {
     const audio = card.querySelector(".effect-audio");
-    const playButton = card.querySelector(".audio-play");
+    const playButton = card.querySelector(".audio-play:not(.download-button)");
     const playSymbol = card.querySelector(".play-symbol");
     const progress = card.querySelector(".audio-progress");
     const currentTime = card.querySelector(".current-time");
@@ -394,7 +406,7 @@ function setupAudioPlayers() {
         if (otherCard !== card) {
           otherCard.classList.remove("is-playing");
 
-          const otherButton = otherCard.querySelector(".audio-play");
+          const otherButton = otherCard.querySelector(".audio-play:not(.download-button)");
           const otherSymbol = otherCard.querySelector(".play-symbol");
 
           if (otherButton && otherSymbol) {

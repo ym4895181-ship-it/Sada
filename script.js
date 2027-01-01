@@ -1,4 +1,3 @@
-
 let currentLanguage = localStorage.getItem("sada_language") || "ar";
 let currentCategory = "all";
 

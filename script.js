@@ -11,11 +11,6 @@ const emptyState = document.getElementById("emptyState");
 
 const categoryCards = document.querySelectorAll(".category-card");
 
-const menuToggle = document.getElementById("menuToggle");
-const sidebar = document.getElementById("categorySidebar");
-const sidebarClose = document.getElementById("sidebarClose");
-const sidebarBackdrop = document.getElementById("sidebarBackdrop");
-
 const categoryNames = {
   all: { ar: "الكل", en: "All" },
   cinematic: { ar: "سينمائية", en: "Cinematic" },
@@ -171,20 +166,6 @@ function applyLanguage() {
 
   document.title = currentLanguage === "ar" ? "صدى" : "Sada";
 
-  menuToggle.setAttribute(
-    "aria-label",
-    currentLanguage === "ar"
-      ? "فتح قائمة التصنيفات"
-      : "Open categories menu"
-  );
-
-  sidebarClose.setAttribute(
-    "aria-label",
-    currentLanguage === "ar"
-      ? "إغلاق القائمة"
-      : "Close menu"
-  );
-
   localStorage.setItem("sada_language", currentLanguage);
 
   renderEffects();
@@ -193,39 +174,6 @@ function applyLanguage() {
 languageBtn.addEventListener("click", () => {
   currentLanguage = currentLanguage === "ar" ? "en" : "ar";
   applyLanguage();
-});
-
-function openSidebar() {
-  sidebar.classList.add("open");
-  sidebarBackdrop.classList.add("show");
-  menuToggle.classList.add("active");
-
-  menuToggle.setAttribute("aria-expanded", "true");
-  document.body.style.overflow = "hidden";
-}
-
-function closeSidebar() {
-  sidebar.classList.remove("open");
-  sidebarBackdrop.classList.remove("show");
-  menuToggle.classList.remove("active");
-
-  menuToggle.setAttribute("aria-expanded", "false");
-  document.body.style.overflow = "";
-}
-
-menuToggle.addEventListener("click", () => {
-  if (sidebar.classList.contains("open")) {
-    closeSidebar();
-  } else {
-    openSidebar();
-  }
-});
-
-sidebarClose.addEventListener("click", closeSidebar);
-sidebarBackdrop.addEventListener("click", closeSidebar);
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeSidebar();
 });
 
 categoryCards.forEach(card => {
@@ -243,15 +191,9 @@ categoryCards.forEach(card => {
     selectedCategory.textContent =
       categoryNames[currentCategory][currentLanguage];
 
-    closeSidebar();
     renderEffects();
   });
 });
-
-document.querySelectorAll(".nav-links a, .logo, .hero-button, .footer-brand")
-  .forEach(link => {
-    link.addEventListener("click", closeSidebar);
-  });
 
 searchInput.addEventListener("input", renderEffects);
 
